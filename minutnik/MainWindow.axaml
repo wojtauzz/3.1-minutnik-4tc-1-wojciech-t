@@ -2,8 +2,51 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        mc:Ignorable="d" d:DesignWidth="480" d:DesignHeight="400"
         x:Class="minutnik.MainWindow"
-        Title="minutnik">
-    Welcome to Avalonia!
+        Title="Minutnik Pomodoro"
+        Width="480" Height="400"
+        CanResize="False">
+
+  <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="16" Margin="24">
+
+    <!-- Settings row -->
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="16">
+      <StackPanel Spacing="4">
+        <TextBlock Text="Praca (min)" HorizontalAlignment="Center"/>
+        <NumericUpDown x:Name="WorkMinutesInput" Value="25" Minimum="1" Maximum="120"
+                       Increment="1" FormatString="0" Width="120"
+                       ValueChanged="OnSettingChanged"/>
+      </StackPanel>
+      <StackPanel Spacing="4">
+        <TextBlock Text="Przerwa (min)" HorizontalAlignment="Center"/>
+        <NumericUpDown x:Name="BreakMinutesInput" Value="5" Minimum="1" Maximum="60"
+                       Increment="1" FormatString="0" Width="120"
+                       ValueChanged="OnSettingChanged"/>
+      </StackPanel>
+    </StackPanel>
+
+    <!-- Phase label -->
+    <TextBlock x:Name="PhaseLabel" Text="Praca" FontSize="22" FontWeight="SemiBold"
+               HorizontalAlignment="Center"/>
+
+    <!-- Timer display -->
+    <TextBlock x:Name="TimerDisplay" Text="25:00" FontSize="72" FontWeight="Bold"
+               HorizontalAlignment="Center" FontFamily="Consolas, monospace"/>
+
+    <!-- Cycle counter -->
+    <TextBlock x:Name="CycleCounter" Text="Ukończone cykle: 0" FontSize="16"
+               HorizontalAlignment="Center"/>
+
+    <!-- Buttons -->
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="16">
+      <Button x:Name="StartPauseButton" Content="Start" Width="120" Height="40"
+              HorizontalContentAlignment="Center"
+              Click="OnStartPauseClicked"/>
+      <Button x:Name="ResetButton" Content="Reset" Width="120" Height="40"
+              HorizontalContentAlignment="Center"
+              Click="OnResetClicked"/>
+    </StackPanel>
+
+  </StackPanel>
 </Window>
